@@ -10,6 +10,9 @@
  * Credit: rizzDeveloperz — https://github.com/rizzDeveloperz
  */
 
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
 const DEFAULT_TIMEOUT_MS = 15000;
 const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const API_BASE = "https://en.wikipedia.org/api/rest_v1/page/summary/";
@@ -114,5 +117,5 @@ async function main() {
   }
 }
 
-const invokedDirectly = process.argv[1] && import.meta.url === `file://${process.argv[1].replace(/\.\//g, "/")}`;
+const invokedDirectly = Boolean(process.argv[1]) && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (invokedDirectly) main();
